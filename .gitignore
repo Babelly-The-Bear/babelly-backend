@@ -40,14 +40,6 @@ uploads/
 audio_files/
 recordings/
 
-# ML Models
-models/
-*.pkl
-*.joblib
-*.h5
-*.pt
-*.pth
-
 # IDE
 .vscode/
 .idea/
@@ -82,6 +74,7 @@ node_modules/
 *.temp
 temp/
 
+# Specific files
 firebase-service-account.json
 *.wav
 models/predict.py

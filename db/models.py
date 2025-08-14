@@ -18,10 +18,8 @@ def utc_now():
 class SoundCategory(str, Enum):
     BELLY_PAIN = "belly_pain"
     BURPING = "burping"
-    COLD_HOT = "cold_hot"
     DISCOMFORT = "discomfort"
     HUNGRY = "hungry"
-    LONELY = "lonely"
     SCARED = "scared"
     TIRED = "tired"
     UNKNOWN = "unknown"

@@ -100,6 +100,7 @@ cp .env.example .env
 ```
 
 Edit `.env` with your configuration:
+- The `.env` file is excluded from version control. Each developer should create their own and never commit secrets.
 - Set a secure `SECRET_KEY`
 - Configure your database URL
 - **Add Firebase configuration**:
@@ -179,6 +180,9 @@ Update the `AutismAssessmentEngine` class:
 2. Customize `calculate_autism_probability()` with your algorithm
 3. Adjust behavioral pattern analysis as needed
 
+**ML Model Weights:**
+- The file `models/deep-infant.pth` (and any other `.pth` weights) is excluded from version control. You must obtain it from the maintainer or download from the appropriate source and place it in the `models/` directory manually.
+
 ## Audio File Support
 
 The API supports common audio formats:
@@ -188,6 +192,8 @@ The API supports common audio formats:
 - AAC
 
 Audio files are stored in the `uploads/` directory with UUID-based filenames.
+
+The `uploads/` directory and all audio files are excluded from version control via `.gitignore`. Do not commit any user data or recordings.
 
 ## Security Features
 
@@ -216,10 +222,12 @@ babelly-backend/
 ├── ml/
 │   ├── predictor.py    # ML prediction functions
 │   └── __init__.py
+├── models/
+│   ├── deep-infant.pth # ML model weights (not tracked in git, add manually)
 ├── uploads/            # Audio file storage
 ├── requirements.txt    # Python dependencies
-├── .env.example       # Environment template
-└── README.md          # This file
+├── .env.example        # Environment template
+└── README.md           # This file
 ```
 
 ## Deployment
@@ -231,6 +239,20 @@ For production deployment:
 3. Configure file storage (AWS S3, etc.)
 4. Set up proper logging and monitoring
 5. Use environment variables for all secrets
+
+## Version Control & .gitignore
+
+This repository uses a comprehensive `.gitignore` to keep sensitive, temporary, and large files out of version control. Key exclusions include:
+
+- Python cache and build artifacts: `__pycache__/`, `*.pyc`, `build/`, `dist/`, etc.
+- Environment and secrets: `.env`, `.venv/`, `env/`, `firebase-service-account.json`
+- Database files: `*.db`, `*.sqlite`, `*.sqlite3`
+- Audio and uploads: `uploads/`, `audio_files/`, `recordings/`, `*.wav`
+- IDE and OS files: `.vscode/`, `.idea/`, `.DS_Store`, `Thumbs.db`
+- Logs and test artifacts: `*.log`, `logs/`, `.pytest_cache/`, `.coverage`, `.tox/`
+- Documentation and notebooks: `docs/_build/`, `.ipynb_checkpoints`
+- Node modules: `node_modules/`
+- Temporary files: `*.tmp`, `*.temp`, `temp/`
 
 ## Contributing
 
